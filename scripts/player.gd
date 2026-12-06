@@ -56,14 +56,20 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
-        if event.pressed and event.position.x > get_viewport_rect().size.x * 0.42 and _camera_touch_index == -1:
-            _camera_touch_index = event.index
-        elif not event.pressed and event.index == _camera_touch_index:
+        var touch := event as InputEventScreenTouch
+        var screen_width := get_viewport_rect().size.x
+        var is_camera_side := touch.position.x > screen_width * 0.42
+        if touch.pressed and is_camera_side and _camera_touch_index == -1:
+            _camera_touch_index = touch.index
+        elif not touch.pressed and touch.index == _camera_touch_index:
             _camera_touch_index = -1
-    elif event is InputEventScreenDrag and event.index == _camera_touch_index:
-        _rotate_camera(event.relative)
+    elif event is InputEventScreenDrag:
+        var drag := event as InputEventScreenDrag
+        if drag.index == _camera_touch_index:
+            _rotate_camera(drag.relative)
     elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-        _rotate_camera(event.relative)
+        var motion := event as InputEventMouseMotion
+        _rotate_camera(motion.relative)
 
 func _rotate_camera(relative: Vector2) -> void:
     _camera_yaw -= relative.x * camera_sensitivity
