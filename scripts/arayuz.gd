@@ -22,17 +22,56 @@ func _ready() -> void:
     mesaj.anchor_left = 0.5
     mesaj.anchor_right = 0.5
     mesaj.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    var attack := _button(root, "SALDIRI", Vector2(-150, -150), Vector2(112, 112))
-    attack.pressed.connect(func(): get_tree().get_first_node_in_group("oyuncu").saldiri_yap())
-    var skill := _button(root, "YETENEK", Vector2(-145, -275), Vector2(105, 105))
-    skill.pressed.connect(func(): get_tree().get_first_node_in_group("oyuncu").yetenek_kullan())
-    var jump := _button(root, "ZIPLA", Vector2(-270, -120), Vector2(90, 70))
-    jump.pressed.connect(func(): Input.action_press("ziplama"); Input.action_release("ziplama"))
+
+    var pad_base := _circle(root, Vector2(28, -205), Vector2(176, 176), Color(0.08, 0.12, 0.18, 0.38))
+    var pad_knob := _circle(root, Vector2(76, -157), Vector2(80, 80), Color(0.72, 0.8, 0.92, 0.55))
+    pad_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    pad_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+    var attack := _button(root, "ATAK", Vector2(-145, -145), Vector2(108, 108))
+    attack.pressed.connect(func(): _player_call("saldiri_yap"))
+    var skill := _button(root, "ELEMENT", Vector2(-150, -270), Vector2(110, 110))
+    skill.pressed.connect(func(): _player_call("yetenek_kullan"))
+    var jump := _button(root, "ZIPLA", Vector2(-270, -115), Vector2(90, 70))
+    jump.pressed.connect(func(): _player_jump())
+    var interact := _button(root, "ETKİLEŞ", Vector2(-270, -200), Vector2(90, 70))
+    interact.pressed.connect(func(): Input.action_press("etkilesim"); Input.action_release("etkilesim"))
+
     Oyun.esya_degisti.connect(_bilgi_guncelle)
     Oyun.can_degisti.connect(_can_guncelle)
     Oyun.mesaj_geldi.connect(_mesaj)
     Oyun.gorev_degisti.connect(func(s): gorev.text = s)
     _bilgi_guncelle()
+
+func _player_call(method_name: String) -> void:
+    var player := get_tree().get_first_node_in_group("oyuncu")
+    if is_instance_valid(player):
+        player.call(method_name)
+
+func _player_jump() -> void:
+    var player := get_tree().get_first_node_in_group("oyuncu")
+    if is_instance_valid(player) and player.is_on_floor():
+        player.velocity.y = player.ziplama_gucu
+
+func _circle(parent: Control, offset: Vector2, size: Vector2, color: Color) -> Panel:
+    var p := Panel.new()
+    p.anchor_left = 0.0
+    p.anchor_top = 1.0
+    p.anchor_right = 0.0
+    p.anchor_bottom = 1.0
+    p.offset_left = offset.x
+    p.offset_top = offset.y
+    p.offset_right = offset.x + size.x
+    p.offset_bottom = offset.y + size.y
+    var style := StyleBoxFlat.new()
+    style.bg_color = color
+    style.corner_radius_top_left = 100
+    style.corner_radius_top_right = 100
+    style.corner_radius_bottom_left = 100
+    style.corner_radius_bottom_right = 100
+    p.add_theme_stylebox_override("panel", style)
+    parent.add_child(p)
+    return p
 
 func _label(parent: Control, pos: Vector2, size: int) -> Label:
     var l := Label.new()
@@ -61,7 +100,8 @@ func _button(parent: Control, title: String, offset: Vector2, size: Vector2) -> 
 
 func _bilgi_guncelle() -> void:
     var s := "Altın: %d" % Oyun.altin
-    for k in Oyun.esyalar: s += "  |  %s x%d" % [k, Oyun.esyalar[k]]
+    for k in Oyun.esyalar:
+        s += "  |  %s x%d" % [k, Oyun.esyalar[k]]
     bilgi.text = s
 
 func _can_guncelle(current: int, maximum: int) -> void:
@@ -71,4 +111,5 @@ func _can_guncelle(current: int, maximum: int) -> void:
 func _mesaj(s: String) -> void:
     mesaj.text = s
     await get_tree().create_timer(2.5).timeout
-    if mesaj.text == s: mesaj.text = ""
+    if mesaj.text == s:
+        mesaj.text = ""
