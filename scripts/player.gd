@@ -19,8 +19,11 @@ var _hud: MobileHUD
 @onready var camera_pivot: Node3D = $CameraPivot
 
 func _ready() -> void:
-    _hud = get_tree().get_first_node_in_group("mobile_hud") as MobileHUD
     camera_pivot.rotation = Vector3(_camera_pitch, _camera_yaw, 0.0)
+    call_deferred("_bind_hud")
+
+func _bind_hud() -> void:
+    _hud = get_tree().get_first_node_in_group("mobile_hud") as MobileHUD
 
 func _physics_process(delta: float) -> void:
     attack_timer = maxf(0.0, attack_timer - delta)
