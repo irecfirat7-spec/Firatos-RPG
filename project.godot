@@ -4,6 +4,9 @@ config_version=5
 config/name="Firatos RPG"
 run/main_scene="res://scenes/main.tscn"
 
+[autoload]
+Oyun="*res://scripts/oyun.gd"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
@@ -12,3 +15,4 @@ window/stretch/mode="canvas_items"
 [rendering]
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
+textures/default_filters/use_nearest_mipmap_filter=false
