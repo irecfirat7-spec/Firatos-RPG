@@ -105,8 +105,7 @@ let ix=move.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=move
 if(jump||player.position.y>0){yVel-=18*dt;player.position.y+=yVel*dt;if(player.position.y<=0){player.position.y=0;yVel=0;jump=false}}
 player.position.x=THREE.MathUtils.clamp(player.position.x,-85,85);player.position.z=THREE.MathUtils.clamp(player.position.z,-85,85);
 for(const e of enemies){if(!e.alive)continue;e.attack-=dt;const d=e.g.position.distanceTo(player.position);if(d<15&&d>1.7){const v=player.position.clone().sub(e.g.position).setY(0).normalize();e.g.position.addScaledVector(v,(e.boss?1.5:2.4)*dt);e.g.rotation.y=Math.atan2(v.x,v.z)}else if(d<=2.3&&e.attack<=0){e.attack=1.25;damage(e.boss?17:8)}if(e.boss&&e.hp<e.max*.5)e.phase=2}
-if(typeof hero!=="undefined"){hero.rig.legL.rotation.x=joystick_aktif?Math.sin(performance.now()*.012)*.55:0;hero.rig.legR.rotation.x=joystick_aktif?-Math.sin(performance.now()*.012)*.55:0;}
-    const camTarget=player.position.clone().add(new THREE.Vector3(Math.sin(yaw)*8,4+pitch*5,Math.cos(yaw)*8));camera.position.lerp(camTarget,1-Math.exp(-5*dt));camera.lookAt(player.position.x,player.position.y+1.25,player.position.z);
+const camTarget=player.position.clone().add(new THREE.Vector3(Math.sin(yaw)*8,4+pitch*5,Math.cos(yaw)*8));camera.position.lerp(camTarget,1-Math.exp(-5*dt));camera.lookAt(player.position.x,player.position.y+1.25,player.position.z);
 npcRing.rotation.z+=dt*.6;for(const c of chests)if(!c.opened)c.g.rotation.y+=dt*.15;
 renderer.render(scene,camera)}
 requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
