@@ -8,6 +8,7 @@ var mesaj: Label
 func _ready() -> void:
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(root)
     bilgi = _label(root, Vector2(24, 18), 22)
     can_bar = ProgressBar.new()
