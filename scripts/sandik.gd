@@ -6,8 +6,8 @@ var kapak: MeshInstance3D
 
 func _ready() -> void:
     var collision := CollisionShape3D.new()
-    var shape := BoxShape3D.new()
-    shape.size = Vector3(2.5, 2.0, 2.5)
+    var shape := SphereShape3D.new()
+    shape.radius = 2.2
     collision.shape = shape
     add_child(collision)
     var body := MeshInstance3D.new()
@@ -28,8 +28,16 @@ func _ready() -> void:
     kapak.material_override = gold
     kapak.position.y = 0.9
     add_child(kapak)
-    body_entered.connect(func(b): if b.is_in_group("oyuncu"): yakin = true)
-    body_exited.connect(func(b): if b.is_in_group("oyuncu"): yakin = false)
+    body_entered.connect(_body_entered)
+    body_exited.connect(_body_exited)
+
+func _body_entered(body: Node3D) -> void:
+    if body.is_in_group("oyuncu"):
+        yakin = true
+
+func _body_exited(body: Node3D) -> void:
+    if body.is_in_group("oyuncu"):
+        yakin = false
 
 func _process(_delta: float) -> void:
     if yakin and not acildi and Input.is_action_just_pressed("etkilesim"):
