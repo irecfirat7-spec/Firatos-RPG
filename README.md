@@ -1,29 +1,27 @@
-# Firatos RPG
+# Firatos RPG — Browser Edition
 
-Godot 4.x için Android odaklı, üçüncü şahıs 3D aksiyon-RPG prototipi.
+Mobil tarayıcıda oynanmak üzere hazırlanmış Three.js tabanlı 3D aksiyon RPG prototipi.
+
+## Çalıştırma
+- GitHub Pages etkinleştirildiğinde oyun bağlantısı: https://irecfirat7-spec.github.io/Firatos-RPG/
+- Alternatif: index.html dosyasını bir web sunucusunda yayınla. ES module kullandığı için dosyayı doğrudan yerel file:// üzerinden açmak her tarayıcıda çalışmayabilir.
+
+## Kontroller
+- Sol joystick: hareket
+- Sağ oyun alanında sürükle: kamera
+- SALDIRI: yakın düşmanlara hasar
+- ELEMENT: alan hasarı (bekleme süresi var)
+- KAÇIŞ: hızlı kaçınma
+- ETKİLEŞ: NPC ve sandıklarla etkileşim
+- Klavye: WASD/oklar, E, Shift, J, K ve Space
 
 ## İçerik
-- 160 x 160 ölçekli açık alan, gökyüzü, ışık, göl ve prosedürel ağaç yerleşimi
-- Üçüncü şahıs kamera ve çoklu dokunmatik hareket/kamera kontrolü
-- Mobil saldırı, element yeteneği, zıplama ve etkileşim düğmeleri
-- Oyuncu canı, altın ve eşya takibi
-- Oyuncuyu takip eden Slime düşmanları ve ganimet
-- İki evreli Kadim Golem boss ve alan saldırısı
-- NPC, Slime avlama görevi ve altın ödülü
-- Açılabilir sandıklar
+- 3D vadi, göl, ağaçlar ve taşlar
+- Üçüncü şahıs kamera
+- Dokunmatik joystick ve savaş arayüzü
+- Slime düşmanları ve Kadim Golem boss
+- Elara NPC'si ve görev/ödül akışı
+- Sandıklar, altın ve basit eşya çantası
 
-## Açma
-1. Bu depoyu ZIP olarak indirip çıkar.
-2. Godot 4.x Android Editor içinde klasörü içe aktar.
-3. `project.godot` dosyasını aç ve ana sahneyi çalıştır.
-
-## Mobil kontroller
-- Sol ekran: sanal hareket alanı
-- Sağ ekranı sürükle: kamera
-- ATAK: yakın düşmanlara vur
-- ELEMENT: alan hasarı
-- ZIPLA: zıpla
-- ETKİLEŞ: NPC ve sandıklarla etkileş
-
-## Durum
-Bu depo oynanabilir prototip kapsamındadır; nihai ticari oyun değildir. Gerçek anime karakter modelleri, animasyon paketleri, sesler, kayıt sistemi, envanter ekranı/ekipman menüsü ve gacha arayüzü henüz eklenmemiştir. Android Godot editöründe motor içi derleme ve cihaz testi yapılmadan hatasız/bitmiş olduğu iddia edilmez.
+## Not
+Bu bir oynanabilir ilk web prototipidir. Three.js CDN üzerinden yüklenir; internet bağlantısı gerekir. Henüz üretim kalitesinde oyun değildir. Animasyonlu karakter modelleri, kayıt sistemi, ses, ayrıntılı envanter/ekipman, zindan ve içerik genişletmesi sonraki geliştirme aşamalarıdır.
